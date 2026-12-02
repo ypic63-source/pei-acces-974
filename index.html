@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B5D4B" />
+  <title>Péi Accessible 974 — La Réunion Accessible à Tous</title>
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-alt: #EBF3F0;
+      --text: #102420;
+      --text-muted: #3F5953;
+      --primary: #0B5D4B;
+      --primary-dark: #073E32;
+      --accent: #D96B27;
+      --private-bg: #FFF3E6;
+      --private-border: #D96B27;
+      --border: #C5D6D1;
+      --focus: #005FCC;
+      --fs: 16px;
+      --lh: 1.55;
+      --ls: 0em;
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #0A0A0A;
+      --surface-alt: #1A1A00;
+      --private-bg: #1A1A00;
+      --private-border: #00FFFF;
+      --text: #FFFF00;
+      --text-muted: #FFE600;
+      --primary: #FFFF00;
+      --primary-dark: #FFD000;
+      --accent: #00FFFF;
+      --border: #FFFF00;
+      --focus: #00FFFF;
+    }
+    body.high-contrast .btn-primary,
+    body.high-contrast header,
+    body.high-contrast .tab-btn.active {
+      background: #FFFF00 !important;
+      color: #000000 !important;
+    }
+    body.dyslexia {
+      font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+      --lh: 1.85;
+      --ls: 0.06em;
+    }
+    body.reduce-motion * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: var(--fs); }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: var(--lh);
+      letter-spacing: var(--ls);
+      padding-bottom: 5.5rem;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      z-index: 9999;
+      border-radius: 0.5rem;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* Barre Accessibilité */
+    .a11y-bar {
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .a11y-group { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .a11y-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .a11y-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* En-tête */
+    header.hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1.5rem 1.25rem 2rem;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; }
+    .hero h1 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.2; }
+    .hero p { margin: 0 0 1rem; max-width: 68ch; font-size: 1.05rem; }
+    .hero-svg {
+      width: 100%;
+      max-height: 180px;
+      border-radius: 0.75rem;
+      display: block;
+      margin-top: 1rem;
+      background: #084236;
+    }
+
+    /* Bannière d'état vocal mobile */
+    .tts-banner {
+      display: none;
+      background: var(--surface-alt);
+      border: 2px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tts-banner.visible { display: flex; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+
+    /* Filtres */
+    .filters-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+    label { display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.95rem; }
+    input[type="search"], select, input[type="text"], input[type="tel"], textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.6rem 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    /* Carte interactive SVG 974 RENFORCÉE */
+    .map-section {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      margin-top: 0.75rem;
+    }
+    @media (min-width: 820px) {
+      .map-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+    .map-canvas-wrap {
+      background: #D9F0EC;
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.75rem;
+      position: relative;
+    }
+    body.high-contrast .map-canvas-wrap {
+      background: #050505;
+      border-color: #FFFF00;
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      display: block;
+      touch-action: manipulation;
+    }
+    .map-zone {
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+    }
+    .map-zone:hover .zone-shape,
+    .map-zone:focus-visible .zone-shape {
+      filter: brightness(1.12);
+      stroke: #FFD166;
+      stroke-width: 4.5;
+    }
+    .map-zone.active .zone-shape {
+      stroke: #FFD166;
+      stroke-width: 5;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+    .map-zone:focus-visible {
+      outline: none;
+    }
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .map-pin:hover circle.pin-dot,
+    .map-pin:focus-visible circle.pin-dot {
+      r: 13;
+      stroke-width: 4;
+    }
+    .map-pin.selected circle.pin-dot {
+      fill: #FFD166;
+      stroke: #102420;
+      stroke-width: 4;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #073E32;
+    }
+    body.high-contrast .map-legend {
+      color: #FFFF00;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    .map-inspector {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+    }
+    .map-inspector h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.2rem;
+    }
+    .map-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .map-mini-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .map-mini-item.is-private {
+      border-color: var(--private-border);
+    }
+    .map-mini-item.highlighted {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(0, 95, 204, 0.22);
+    }
+    .region-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+    .pill {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill[aria-pressed="true"] { background: var(--primary); color: #fff; }
+    body.high-contrast .pill[aria-pressed="true"] {
+      background: #FFFF00;
+      color: #000000;
+    }
+
+    /* Grille des lieux */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.is-private {
+      border: 2.5px solid var(--private-border);
+    }
+    .card-visual-wrap {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      overflow: hidden;
+      background: #0B5D4B;
+      border-bottom: 2px solid var(--border);
+    }
+    .card-visual {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .card-visual-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.4rem 0.75rem;
+      background: linear-gradient(to top, rgba(7, 32, 26, 0.88), rgba(7, 32, 26, 0.35) 75%, transparent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-visual-wrap {
+      width: 100%;
+      height: 185px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+    .card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.55rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-private {
+      background: var(--private-bg);
+      border: 1.5px solid var(--private-border);
+      color: var(--text);
+    }
+    .badge-verified {
+      background: #E0F5EC;
+      border: 1.5px solid #0B5D4B;
+      color: #073E32;
+    }
+    body.high-contrast .badge-verified {
+      background: #000000;
+      border-color: #FFFF00;
+      color: #FFFF00;
+    }
+    .card h3 { margin: 0.15rem 0; font-size: 1.2rem; }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      min-height: 46px;
+      padding: 0.6rem 1rem;
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 0.55rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex: 1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .btn-call {
+      min-height: 46px;
+      padding: 0.6rem 0.95rem;
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 0.55rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    body.high-contrast .btn-call {
+      background: #00FFFF !important;
+      color: #000000 !important;
+      border-color: #00FFFF !important;
+    }
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 0.55rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modale accessible */
+    dialog {
+      max-width: 720px;
+      width: 94%;
+      border: 3px solid var(--primary);
+      border-radius: 1rem;
+      background: var(--surface);
+      color: var(--text);
+      padding: 1.25rem;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .detail-list { padding-left: 1.2rem; }
+    .detail-list li { margin-bottom: 0.45rem; }
+
+    /* Navigation mobile inférieure */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 120;
+    }
+    .tab-btn {
+      min-height: 56px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.4rem 0.25rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <!-- Barre d'outils d'accessibilité permanente -->
+  <div class="a11y-bar" role="region" aria-label="Outils d'accessibilité">
+    <div class="a11y-group">
+      <button type="button" class="a11y-btn" id="btn-tts" aria-pressed="false">🔊 Lire la page</button>
+      <button type="button" class="a11y-btn" id="btn-falc" aria-pressed="false">📖 Mode FALC</button>
+      <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">🌓 Contraste fort</button>
+    </div>
+    <div class="a11y-group">
+      <button type="button" class="a11y-btn" id="btn-font-down" aria-label="Diminuer la taille du texte">A-</button>
+      <button type="button" class="a11y-btn" id="btn-font-up" aria-label="Augmenter la taille du texte">A+</button>
+      <button type="button" class="a11y-btn" id="btn-dyslexia" aria-pressed="false">🔤 Espacement Dys</button>
+      <button type="button" class="a11y-btn" id="btn-motion" aria-pressed="false">⏸️ Stop anim</button>
+    </div>
+  </div>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Péi Accessible 974</h1>
+      <p id="hero-desc">
+        Le guide interactif et inclusif des plages équipées, sites naturels, musées, tables créoles et établissements accessibles aux personnes en situation de handicap à l'île de La Réunion.
+      </p>
+      <svg class="hero-svg" viewBox="0 0 800 180" role="img" aria-label="Panorama illustré de l'île de La Réunion : Piton des Neiges, cirques verdoyants, lagon turquoise et paille-en-queue en vol">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B5D4B"/>
+            <stop offset="100%" stop-color="#1E8C75"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="180" fill="url(#sky)"/>
+        <circle cx="680" cy="42" r="24" fill="#FFD166"/>
+        <polygon points="80,145 250,35 420,145" fill="#145A4A"/>
+        <polygon points="290,145 470,48 650,145" fill="#1B7661"/>
+        <rect x="0" y="138" width="800" height="42" fill="#2EC4B6"/>
+        <path d="M0,152 Q100,144 200,152 T400,152 T600,152 T800,152" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.75"/>
+        <path d="M520,45 Q535,35 550,45 Q535,42 520,45 Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Bandeau d'état de lecture vocale -->
+    <div id="tts-status-banner" class="tts-banner" role="status" aria-live="polite">
+      <span id="tts-status-text" style="font-weight:700;">🔊 Lecture vocale en cours...</span>
+      <button type="button" class="btn-secondary" id="btn-banner-stop" style="min-height:40px;padding:0.35rem 0.75rem;">⏹️ Arrêter</button>
+    </div>
+
+    <!-- VUE 1 : EXPLORER -->
+    <section id="view-explore" class="view-section active" aria-labelledby="title-explore">
+      <h2 id="title-explore">Explorer les lieux publics et établissements privés accessibles</h2>
+
+      <div class="filters-panel" role="search" aria-label="Filtrer les lieux accessibles">
+        <div class="filters-grid">
+          <div>
+            <label for="search-input">Rechercher un lieu ou une commune</label>
+            <input type="search" id="search-input" placeholder="Ex : Le Choka, Entre-Deux, Ermitage, Saint-Pierre..." />
+          </div>
+          <div>
+            <label for="filter-status">Type d'établissement</label>
+            <select id="filter-status">
+              <option value="all">Tous (Publics & Privés)</option>
+              <option value="prive">🏢 Établissements privés (Restos, pros...)</option>
+              <option value="public">🏛️ Lieux publics & événements</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-handicap">Besoins spécifiques</label>
+            <select id="filter-handicap">
+              <option value="all">Tous les handicaps</option>
+              <option value="pmr">Mobilité réduite / Fauteuil (PMR)</option>
+              <option value="visuel">Handicap visuel / Audio-description</option>
+              <option value="auditif">Handicap auditif / LSF / Boucle</option>
+              <option value="cognitif">Handicap cognitif / FALC / Calme</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-category">Catégorie</label>
+            <select id="filter-category">
+              <option value="all">Toutes les catégories</option>
+              <option value="culinaire">Culinaire & Restaurants</option>
+              <option value="plage">Plages & Lagon (Tiralo)</option>
+              <option value="nature">Nature & Panoramas</option>
+              <option value="culture">Culture & Musées</option>
+              <option value="evenement">Événements & Festivals</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-region">Micro-région</label>
+            <select id="filter-region">
+              <option value="all">Toute l'île (974)</option>
+              <option value="Sud">Sud</option>
+              <option value="Ouest">Ouest</option>
+              <option value="Nord">Nord</option>
+              <option value="Est">Est</option>
+              <option value="Cirques">Cirques & Plaines</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p id="results-count" aria-live="polite" style="font-weight:700;"></p>
+      <div class="cards-grid" id="cards-container"></div>
+    </section>
+
+    <!-- VUE 2 : CARTE 974 INTERACTIVE & INTUITIVE -->
+    <section id="view-map" class="view-section" aria-labelledby="title-map">
+      <h2 id="title-map">Carte interactive de La Réunion par micro-région</h2>
+      <div class="map-section">
+        <p style="margin-top:0;"><strong>Touchez une zone de la carte, un repère coloré ou un bouton</strong> pour explorer les lieux accessibles sur place sans quitter la carte :</p>
+
+        <div class="region-pills" role="group" aria-label="Choix rapide de micro-région">
+          <button type="button" class="pill" data-reg="all" aria-pressed="true">🏝️ Toute l'île (<span id="count-reg-all">0</span>)</button>
+          <button type="button" class="pill" data-reg="Sud" aria-pressed="false">☀️ Sud (<span id="count-reg-Sud">0</span>)</button>
+          <button type="button" class="pill" data-reg="Ouest" aria-pressed="false">🌊 Ouest (<span id="count-reg-Ouest">0</span>)</button>
+          <button type="button" class="pill" data-reg="Nord" aria-pressed="false">🏛️ Nord (<span id="count-reg-Nord">0</span>)</button>
+          <button type="button" class="pill" data-reg="Est" aria-pressed="false">🌿 Est (<span id="count-reg-Est">0</span>)</button>
+          <button type="button" class="pill" data-reg="Cirques" aria-pressed="false">🌋 Cirques & Volcan (<span id="count-reg-Cirques">0</span>)</button>
+        </div>
+
+        <div class="map-layout">
+          <!-- Carte SVG cliquable avec zones découpées et repères GPS -->
+          <div class="map-canvas-wrap">
+            <svg id="interactive-map-svg" class="map-svg" viewBox="0 0 520 400" role="group" aria-label="Carte interactive découpée de l'île de La Réunion">
+              <defs>
+                <filter id="islandShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#073E32" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Océan Indien & repères cardinaux -->
+              <rect x="0" y="0" width="520" height="400" rx="14" fill="#CBEAE5"/>
+              <text x="455" y="34" fill="#0B5D4B" font-weight="800" font-size="13" opacity="0.7">OCÉAN INDIEN</text>
+              <g transform="translate(46,44)" aria-hidden="true">
+                <circle cx="0" cy="0" r="20" fill="#FFFFFF" opacity="0.85" stroke="#0B5D4B" stroke-width="2"/>
+                <polygon points="0,-14 4,0 0,-3 -4,0" fill="#D96B27"/>
+                <polygon points="0,14 4,0 0,3 -4,0" fill="#0B5D4B"/>
+                <text x="0" y="-23" text-anchor="middle" fill="#073E32" font-weight="800" font-size="11">N</text>
+              </g>
+
+              <!-- Groupe principal de l'île découpée en 5 zones cliquables -->
+              <g filter="url(#islandShadow)">
+                <!-- ZONE NORD -->
+                <g class="map-zone" data-zone="Nord" tabindex="0" role="button" aria-label="Micro-région Nord : Saint-Denis et Sainte-Marie">
+                  <path class="zone-shape" d="M165,64 C195,40 232,33 268,40 C302,47 332,64 356,88 L292,135 L224,132 L165,64 Z" fill="#2B8A78" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <text x="255" y="76" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" pointer-events="none">NORD</text>
+                  <text x="255" y="93" text-anchor="middle" fill="#E6F7F3" font-weight="600" font-size="11" pointer-events="none">Saint-Denis</text>
+                </g>
+
+                <!-- ZONE OUEST -->
+                <g class="map-zone" data-zone="Ouest" tabindex="0" role="button" aria-label="Micro-région Ouest : Saint-Paul, Ermitage, Saint-Leu et Maïdo">
+                  <path class="zone-shape" d="M165,64 L224,132 L195,190 L205,255 L138,295 C96,258 76,204 86,152 C95,112 126,84 165,64 Z" fill="#1B9AAA" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <text x="135" y="176" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" pointer-events="none">OUEST</text>
+                  <text x="135" y="193" text-anchor="middle" fill="#E6F7F3" font-weight="600" font-size="11" pointer-events="none">Lagons &amp; Maïdo</text>
+                </g>
+
+                <!-- ZONE EST -->
+                <g class="map-zone" data-zone="Est" tabindex="0" role="button" aria-label="Micro-région Est : Saint-André, Saint-Benoît et Bébour">
+                  <path class="zone-shape" d="M356,88 C394,118 424,158 435,204 C442,235 436,264 422,288 L322,248 L314,185 L292,135 L356,88 Z" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <text x="382" y="182" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" pointer-events="none">EST</text>
+                  <text x="382" y="199" text-anchor="middle" fill="#E6F7F3" font-weight="600" font-size="11" pointer-events="none">Forêts &amp; Vanille</text>
+                </g>
+
+                <!-- ZONE SUD -->
+                <g class="map-zone" data-zone="Sud" tabindex="0" role="button" aria-label="Micro-région Sud : L'Entre-Deux, Saint-Pierre et Grande Anse">
+                  <path class="zone-shape" d="M138,295 L205,255 L322,248 L422,288 C402,324 366,348 318,356 C252,366 182,342 138,295 Z" fill="#0E7C7B" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <text x="272" y="314" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="14" pointer-events="none">SUD</text>
+                  <text x="272" y="331" text-anchor="middle" fill="#E6F7F3" font-weight="600" font-size="11" pointer-events="none">Entre-Deux &amp; St-Pierre</text>
+                </g>
+
+                <!-- ZONE CIRQUES & PLAINES -->
+                <g class="map-zone" data-zone="Cirques" tabindex="0" role="button" aria-label="Cirques et Plaines : Cilaos, Salazie, Mafate et Volcan">
+                  <polygon class="zone-shape" points="224,132 292,135 314,185 322,248 205,255 195,190" fill="#4E7A27" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <text x="258" y="188" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13" pointer-events="none">CIRQUES</text>
+                  <text x="258" y="204" text-anchor="middle" fill="#F0F9E8" font-weight="600" font-size="10.5" pointer-events="none">&amp; Volcan</text>
+                </g>
+              </g>
+
+              <!-- Calque dynamique des repères de lieux (généré en JS) -->
+              <g id="map-pins-layer"></g>
+            </svg>
+
+            <div class="map-legend" aria-hidden="true">
+              <span><span class="legend-dot" style="background:#D96B27;border:2px solid #fff;"></span>Établissement privé</span>
+              <span><span class="legend-dot" style="background:#0B5D4B;border:2px solid #fff;"></span>Lieu public / Site</span>
+              <span><span class="legend-dot" style="background:#FFD166;border:2px solid #102420;"></span>Sélectionné</span>
+            </div>
+          </div>
+
+          <!-- Panneau inspecteur dynamique en direct -->
+          <div class="map-inspector" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;">
+              <div>
+                <h3 id="map-region-title">🏝️ Toute l'île de La Réunion</h3>
+                <p id="map-region-desc" style="margin:0;color:var(--text-muted);font-size:0.95rem;">
+                  Cliquez sur une micro-région ou un point sur la carte pour filtrer et appeler directement.
+                </p>
+              </div>
+              <button type="button" class="btn-primary" id="btn-map-see-cards" style="flex:0 0 auto;min-height:42px;padding:0.45rem 0.85rem;font-size:0.9rem;">
+                Voir toutes les fiches →
+              </button>
+            </div>
+
+            <div class="map-mini-list" id="map-places-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : MON PARCOURS -->
+    <section id="view-saved" class="view-section" aria-labelledby="title-saved">
+      <h2 id="title-saved">Mon Carnet de Parcours 974</h2>
+      <p>Retrouvez ici les lieux et établissements accessibles que vous avez enregistrés pour préparer votre sortie à La Réunion.</p>
+      <div style="margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btn-print-itinerary">🖨️ Imprimer / Exporter mon carnet</button>
+        <button type="button" class="btn-secondary" id="btn-clear-saved">🗑️ Vider la sélection</button>
+      </div>
+      <div class="cards-grid" id="saved-container"></div>
+    </section>
+
+    <!-- VUE 4 : CONTRIBUER & INFOS -->
+    <section id="view-contrib" class="view-section" aria-labelledby="title-contrib">
+      <h2 id="title-contrib">Signaler ou référencer un lieu accessible à La Réunion</h2>
+      <div class="filters-panel">
+        <form id="contrib-form">
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-status">Nature du lieu *</label>
+            <select id="c-status">
+              <option value="prive">🏢 Établissement privé (Restaurant, gîte, commerce, soin...)</option>
+              <option value="public">🏛️ Lieu public ou événement</option>
+            </select>
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-region">Micro-région *</label>
+            <select id="c-region">
+              <option value="Sud">Sud (Saint-Pierre, L'Entre-Deux, Tampon...)</option>
+              <option value="Ouest">Ouest (Saint-Paul, Saint-Gilles, Saint-Leu...)</option>
+              <option value="Nord">Nord (Saint-Denis, Sainte-Marie...)</option>
+              <option value="Est">Est (Saint-André, Saint-Benoît...)</option>
+              <option value="Cirques">Cirques & Plaines (Cilaos, Salazie, Volcan...)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-name">Nom du lieu ou de l'établissement *</label>
+            <input type="text" id="c-name" required placeholder="Ex : Restaurant Le Choka, Jardin de l'État..." />
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-city">Commune *</label>
+            <input type="text" id="c-city" required placeholder="Ex : L'Entre-Deux, Saint-Pierre, Saint-Paul..." />
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-phone">Téléphone d'accueil / réservation (facultatif)</label>
+            <input type="tel" id="c-phone" placeholder="Ex : 0692 40 41 61" />
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <label for="c-details">Équipements et conditions d'accueil constatés *</label>
+            <textarea id="c-details" rows="4" required placeholder="Accès fauteuil roulant, plain-pied, accueil convivial, possibilité d'appeler avant de venir, sanitaires PMR..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Ajouter à mon guide local</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale de fiche détaillée -->
+  <dialog id="place-modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-title" style="margin:0;">Détails du lieu</h2>
+        <p id="modal-subtitle" style="margin:0.25rem 0 0;color:var(--text-muted);font-weight:700;"></p>
+      </div>
+      <button type="button" class="btn-secondary" id="btn-close-modal" aria-label="Fermer la fenêtre">✕ Fermer</button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <!-- Barre de navigation mobile inférieure -->
+  <nav class="bottom-nav" aria-label="Navigation principale de l'application">
+    <button type="button" class="tab-btn active" data-target="view-explore" aria-current="page">🏝️ Explorer</button>
+    <button type="button" class="tab-btn" data-target="view-map">🗺️ Carte 974</button>
+    <button type="button" class="tab-btn" data-target="view-saved">⭐ Parcours (<span id="saved-count">0</span>)</button>
+    <button type="button" class="tab-btn" data-target="view-contrib">➕ Proposer</button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       ILLUSTRATIONS VECTORIELLES SUR MESURE POUR CHAQUE LIEU DE LA RÉUNION
+       ========================================================================= */
+    function getPlaceIllustration(place) {
+      const id = place.id || "";
+      switch (id) {
+        case "restaurant-le-choka":
+          // Case créole de L'Entre-Deux avec lambrequins, varangue, massif du Dimitile et plants de choca (agave)
+          return `
+            <defs>
+              <linearGradient id="g-choka" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D6A4F"/><stop offset="100%" stop-color="#74C69D"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-choka)"/>
+            <polygon points="0,120 110,32 235,120" fill="#1B4332" opacity="0.65"/>
+            <polygon points="180,120 310,45 400,120" fill="#2D6A4F" opacity="0.7"/>
+            <rect x="0" y="116" width="400" height="49" fill="#40916C"/>
+            <!-- Case créole traditionnelle -->
+            <polygon points="115,76 200,44 285,76" fill="#9B2226"/>
+            <rect x="126" y="76" width="148" height="46" fill="#FFF8E7" stroke="#5C3D2E" stroke-width="2"/>
+            <!-- Lambrequins blancs -->
+            <path d="M120,76 Q130,83 140,76 T160,76 T180,76 T200,76 T220,76 T240,76 T260,76 T280,76" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            <!-- Porte & fenêtres -->
+            <rect x="188" y="88" width="24" height="34" fill="#6F4E37"/>
+            <rect x="145" y="90" width="22" height="18" fill="#52B788" stroke="#6F4E37" stroke-width="2"/>
+            <rect x="233" y="90" width="22" height="18" fill="#52B788" stroke="#6F4E37" stroke-width="2"/>
+            <!-- Rampe PMR douce -->
+            <polygon points="166,122 214,122 226,134 154,134" fill="#E9ECEF" stroke="#495057" stroke-width="1.5"/>
+            <!-- Plants de Choca (agave) -->
+            <g transform="translate(65,122)">
+              <path d="M0,0 L-18,-24 L-6,-4 Z" fill="#1B4332"/>
+              <path d="M0,0 L0,-30 L6,-4 Z" fill="#2D6A4F"/>
+              <path d="M0,0 L18,-24 L8,-4 Z" fill="#1B4332"/>
+              <line x1="0" y1="-26" x2="0" y2="-52" stroke="#D97706" stroke-width="2.5"/>
+            </g>
+            <g transform="translate(335,122)">
+              <path d="M0,0 L-16,-22 L-5,-4 Z" fill="#1B4332"/>
+              <path d="M0,0 L0,-28 L5,-4 Z" fill="#2D6A4F"/>
+              <path d="M0,0 L16,-22 L6,-4 Z" fill="#1B4332"/>
+            </g>
+          `;
+
+        case "jardin-etat":
+          // Allée de palmiers royaux, fontaine et façade du Muséum de Saint-Denis
+          return `
+            <defs>
+              <linearGradient id="g-jardin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#B7E4C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-jardin)"/>
+            <rect x="0" y="102" width="400" height="63" fill="#52B788"/>
+            <!-- Allée centrale plate -->
+            <polygon points="165,102 235,102 295,165 105,165" fill="#E9D8A6"/>
+            <!-- Muséum historique au fond -->
+            <rect x="135" y="54" width="130" height="48" fill="#FFFDF7" stroke="#BC6C25" stroke-width="2"/>
+            <polygon points="130,54 200,32 270,54" fill="#BC6C25"/>
+            <!-- Fontaine -->
+            <ellipse cx="200" cy="124" rx="28" ry="8" fill="#0096C7" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M200,122 Q192,108 186,118 M200,122 Q208,108 214,118" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            <!-- Palmiers royaux -->
+            <rect x="78" y="42" width="8" height="72" fill="#8D6E63"/>
+            <path d="M82,42 Q52,32 42,52 M82,42 Q65,20 52,26 M82,42 Q112,32 122,52 M82,42 Q98,20 112,26" fill="none" stroke="#1B4332" stroke-width="4" stroke-linecap="round"/>
+            <rect x="314" y="42" width="8" height="72" fill="#8D6E63"/>
+            <path d="M318,42 Q288,32 278,52 M318,42 Q301,20 288,26 M318,42 Q348,32 358,52 M318,42 Q334,20 348,26" fill="none" stroke="#1B4332" stroke-width="4" stroke-linecap="round"/>
+          `;
+
+        case "ermitage":
+          // Lagon turquoise, filaos, tapis d'accès bois et fauteuil amphibie Tiralo jaune/bleu
+          return `
+            <defs>
+              <linearGradient id="g-ermitage" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0077B6"/><stop offset="55%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#F4E285"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-ermitage)"/>
+            <circle cx="340" cy="32" r="18" fill="#FFD166"/>
+            <!-- Lagon & barrière de corail -->
+            <rect x="0" y="64" width="400" height="44" fill="#00B4D8"/>
+            <path d="M0,72 Q50,68 100,72 T200,72 T300,72 T400,72" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.8"/>
+            <!-- Plage de sable corallien -->
+            <path d="M0,104 Q200,96 400,108 L400,165 L0,165 Z" fill="#F6E8B1"/>
+            <!-- Tapis d'accès PMR déroulant vers l'eau -->
+            <polygon points="175,165 215,165 205,102 185,102" fill="#8D5B4C"/>
+            <line x1="185" y1="115" x2="206" y2="115" stroke="#E6CCB2" stroke-width="2"/>
+            <line x1="183" y1="130" x2="209" y2="130" stroke="#E6CCB2" stroke-width="2"/>
+            <line x1="180" y1="145" x2="212" y2="145" stroke="#E6CCB2" stroke-width="2"/>
+            <!-- Fauteuil Tiralo illustré -->
+            <g transform="translate(245,112)">
+              <rect x="-14" y="4" width="28" height="6" rx="3" fill="#FFD166"/>
+              <path d="M-8,4 L-4,-10 L10,-10 L6,4 Z" fill="#0077B6"/>
+              <circle cx="-10" cy="11" r="6" fill="#FF9F1C" stroke="#FFFFFF" stroke-width="1.5"/>
+              <circle cx="10" cy="11" r="6" fill="#FF9F1C" stroke="#FFFFFF" stroke-width="1.5"/>
+            </g>
+            <!-- Filaos ombrageants -->
+            <rect x="52" y="44" width="7" height="72" fill="#5C4033"/>
+            <ellipse cx="55" cy="46" rx="28" ry="22" fill="#2D6A4F"/>
+            <ellipse cx="42" cy="54" rx="20" ry="16" fill="#40916C"/>
+          `;
+
+        case "st-pierre-front":
+          // Large promenade littorale plate de Saint-Pierre, palmiers et océan Indien
+          return `
+            <defs>
+              <linearGradient id="g-stpierre" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#023E8A"/><stop offset="100%" stop-color="#0096C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-stpierre)"/>
+            <rect x="0" y="68" width="400" height="36" fill="#00B4D8"/>
+            <path d="M0,84 Q80,78 160,84 T320,84 T400,84" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            <!-- Promenade piétonne large et lisse -->
+            <rect x="0" y="102" width="400" height="63" fill="#E5E5E5"/>
+            <line x1="0" y1="104" x2="400" y2="104" stroke="#FFFFFF" stroke-width="4"/>
+            <!-- Bande podotactile jaune -->
+            <rect x="0" y="128" width="400" height="5" fill="#FFB703"/>
+            <!-- Palmiers du front de mer -->
+            <g transform="translate(85,104)">
+              <path d="M0,0 Q-6,-32 -2,-56" fill="none" stroke="#6F4E37" stroke-width="6"/>
+              <path d="M-2,-56 Q-26,-62 -32,-44 M-2,-56 Q22,-62 28,-44 M-2,-56 Q-14,-74 -26,-68 M-2,-56 Q12,-74 24,-68" fill="none" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(305,104)">
+              <path d="M0,0 Q6,-32 2,-56" fill="none" stroke="#6F4E37" stroke-width="6"/>
+              <path d="M2,-56 Q-22,-62 -28,-44 M2,-56 Q26,-62 32,-44 M2,-56 Q-12,-74 -24,-68 M2,-56 Q14,-74 26,-68" fill="none" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+          `;
+
+        case "grande-anse":
+          // Pelouse verdoyante, cocotiers penchés, tables de pique-nique et anse bleue abritée
+          return `
+            <rect width="400" height="165" fill="#48CAE4"/>
+            <!-- Océan & anse protégée -->
+            <path d="M0,56 Q180,45 400,66 L400,115 L0,115 Z" fill="#0077B6"/>
+            <path d="M220,76 Q300,64 385,84 Q340,104 235,98 Z" fill="#00B4D8" stroke="#FFFFFF" stroke-width="2"/>
+            <!-- Pelouse côtière -->
+            <path d="M0,96 Q170,84 400,112 L400,165 L0,165 Z" fill="#2D6A4F"/>
+            <!-- Allée bétonnée -->
+            <path d="M0,136 Q190,122 400,142" fill="none" stroke="#E9ECEF" stroke-width="12"/>
+            <!-- Table de pique-nique PMR -->
+            <g transform="translate(135,112)">
+              <rect x="-22" y="0" width="44" height="5" fill="#BC6C25"/>
+              <line x1="-14" y1="5" x2="-18" y2="18" stroke="#7F4F24" stroke-width="3"/>
+              <line x1="14" y1="5" x2="18" y2="18" stroke="#7F4F24" stroke-width="3"/>
+            </g>
+            <!-- Cocotiers -->
+            <path d="M56,125 Q42,75 68,38" fill="none" stroke="#6F4E37" stroke-width="6"/>
+            <path d="M68,38 Q38,32 30,52 M68,38 Q96,30 104,50 M68,38 Q54,18 42,24 M68,38 Q84,18 96,24" fill="none" stroke="#1B4332" stroke-width="3.5" stroke-linecap="round"/>
+          `;
+
+        case "cite-volcan":
+          // Piton de la Fournaise, coulée lumineuse, architecture contemporaine du musée et rampe d'accès
+          return `
+            <defs>
+              <linearGradient id="g-volcan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#370617"/><stop offset="55%" stop-color="#9D0208"/><stop offset="100%" stop-color="#DC2F02"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-volcan)"/>
+            <!-- Cône volcanique & panache -->
+            <polygon points="150,118 265,34 385,118" fill="#1D1E2C"/>
+            <path d="M265,36 L252,72 L262,88 L246,114" fill="none" stroke="#FFBA08" stroke-width="4" stroke-linecap="round"/>
+            <!-- Bâtiment moderne de la Cité du Volcan -->
+            <rect x="35" y="76" width="155" height="44" rx="4" fill="#E9ECEF" stroke="#343A40" stroke-width="2"/>
+            <rect x="48" y="86" width="54" height="22" fill="#00B4D8"/>
+            <rect x="114" y="86" width="54" height="22" fill="#FF9F1C"/>
+            <!-- Sol volcanique & rampe -->
+            <rect x="0" y="118" width="400" height="47" fill="#2B2D42"/>
+            <polygon points="60,120 140,120 165,148 35,148" fill="#ADB5BD"/>
+          `;
+
+        case "maido":
+          // Rempart vertigineux du Maïdo à 2200m, îlets de Mafate en contrebas et belvédère sécurisé
+          return `
+            <defs>
+              <linearGradient id="g-maido" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1D3557"/><stop offset="50%" stop-color="#457B9D"/><stop offset="100%" stop-color="#A8DADC"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-maido)"/>
+            <!-- Pitons du cirque de Mafate en contrebas -->
+            <polygon points="80,125 185,48 290,125" fill="#2D6A4F"/>
+            <polygon points="210,125 315,56 400,125" fill="#40916C"/>
+            <!-- Mer de nuages -->
+            <ellipse cx="240" cy="102" rx="95" ry="14" fill="#FFFFFF" opacity="0.82"/>
+            <!-- Belvédère & garde-corps sécurisé PMR -->
+            <polygon points="0,95 145,112 165,165 0,165" fill="#495057"/>
+            <line x1="10" y1="92" x2="142" y2="108" stroke="#FFD166" stroke-width="3.5"/>
+            <line x1="35" y1="95" x2="35" y2="112" stroke="#FFD166" stroke-width="2.5"/>
+            <line x1="85" y1="101" x2="85" y2="118" stroke="#FFD166" stroke-width="2.5"/>
+            <line x1="135" y1="107" x2="135" y2="124" stroke="#FFD166" stroke-width="2.5"/>
+          `;
+
+        case "bebour-belouve":
+          // Forêt primaire de Bébour : fougères arborescentes (fanjans) et caillebotis bois
+          return `
+            <rect width="400" height="165" fill="#1B4332"/>
+            <circle cx="200" cy="48" r="55" fill="#40916C" opacity="0.45"/>
+            <!-- Fougères arborescentes -->
+            <g transform="translate(80,128)">
+              <rect x="-4" y="-65" width="8" height="65" fill="#5C4033"/>
+              <path d="M0,-65 Q-36,-76 -48,-52 M0,-65 Q36,-76 48,-52 M0,-65 Q-24,-92 -42,-82 M0,-65 Q24,-92 42,-82" fill="none" stroke="#74C69D" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(320,128)">
+              <rect x="-4" y="-60" width="8" height="60" fill="#5C4033"/>
+              <path d="M0,-60 Q-34,-70 -44,-48 M0,-60 Q34,-70 44,-48 M0,-60 Q-20,-86 -38,-76 M0,-60 Q20,-86 38,-76" fill="none" stroke="#95D5B2" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- Caillebotis bois accessible -->
+            <polygon points="155,102 245,102 295,165 105,165" fill="#B08968"/>
+            <line x1="145" y1="116" x2="255" y2="116" stroke="#7F5539" stroke-width="2.5"/>
+            <line x1="132" y1="132" x2="268" y2="132" stroke="#7F5539" stroke-width="2.5"/>
+            <line x1="118" y1="148" x2="282" y2="148" stroke="#7F5539" stroke-width="2.5"/>
+          `;
+
+        case "kelonia":
+          // Bassin cristallin de Kélonia et tortue marine verte nageant
+          return `
+            <defs>
+              <linearGradient id="g-kelonia" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0077B6"/><stop offset="100%" stop-color="#48CAE4"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-kelonia)"/>
+            <circle cx="70" cy="34" r="22" fill="#90E0EF" opacity="0.35"/>
+            <circle cx="330" cy="122" r="28" fill="#90E0EF" opacity="0.3"/>
+            <!-- Tortue marine détaillée -->
+            <g transform="translate(205,82)">
+              <!-- Nageoires -->
+              <ellipse cx="-26" cy="-16" rx="22" ry="8" transform="rotate(-28 -26 -16)" fill="#2D6A4F"/>
+              <ellipse cx="-24" cy="18" rx="20" ry="7" transform="rotate(28 -24 18)" fill="#2D6A4F"/>
+              <ellipse cx="28" cy="-12" rx="12" ry="5" transform="rotate(25 28 -12)" fill="#40916C"/>
+              <ellipse cx="28" cy="12" rx="12" ry="5" transform="rotate(-25 28 12)" fill="#40916C"/>
+              <!-- Tête -->
+              <ellipse cx="-44" cy="0" rx="13" ry="9" fill="#52B788"/>
+              <circle cx="-48" cy="-3" r="2" fill="#102420"/>
+              <!-- Carapace -->
+              <ellipse cx="0" cy="0" rx="36" ry="25" fill="#1B4332" stroke="#95D5B2" stroke-width="2.5"/>
+              <polygon points="-14,-8 0,-14 14,-8 14,8 0,14 -14,8" fill="#2D6A4F" stroke="#74C69D" stroke-width="1.5"/>
+            </g>
+          `;
+
+        case "stella-matutina":
+          // Ancienne usine sucrière Stella Matutina, cheminée en pierre, roue dentée et champs de canne
+          return `
+            <rect width="400" height="165" fill="#E9C46A"/>
+            <rect x="0" y="114" width="400" height="51" fill="#588157"/>
+            <!-- Cheminée historique de l'usine -->
+            <polygon points="82,116 92,24 106,24 116,116" fill="#9C6644" stroke="#582F0E" stroke-width="2"/>
+            <!-- Bâtiment industriel réhabilité -->
+            <rect x="122" y="64" width="165" height="52" fill="#DDB892" stroke="#7F5539" stroke-width="2"/>
+            <polygon points="118,64 164,42 206,64 246,42 292,64" fill="#6C757D"/>
+            <rect x="142" y="78" width="24" height="24" fill="#264653"/>
+            <rect x="182" y="78" width="24" height="24" fill="#264653"/>
+            <rect x="222" y="78" width="24" height="24" fill="#264653"/>
+            <!-- Roue dentée patrimoine sucrier -->
+            <circle cx="332" cy="92" r="22" fill="none" stroke="#495057" stroke-width="6" stroke-dasharray="7 4"/>
+            <circle cx="332" cy="92" r="8" fill="#495057"/>
+          `;
+
+        case "marche-st-pierre":
+          // Parasols colorés du marché forain de Saint-Pierre et étals de fruits tropicaux
+          return `
+            <rect width="400" height="165" fill="#48CAE4"/>
+            <rect x="0" y="66" width="400" height="32" fill="#0096C7"/>
+            <rect x="0" y="96" width="400" height="69" fill="#E9ECEF"/>
+            <!-- Parasols colorés -->
+            <path d="M45,84 Q95,46 145,84 Z" fill="#E63946"/>
+            <line x1="95" y1="84" x2="95" y2="128" stroke="#495057" stroke-width="3"/>
+            <path d="M155,84 Q205,46 255,84 Z" fill="#FFB703"/>
+            <line x1="205" y1="84" x2="205" y2="128" stroke="#495057" stroke-width="3"/>
+            <path d="M265,84 Q315,46 365,84 Z" fill="#2A9D8F"/>
+            <line x1="315" y1="84" x2="315" y2="128" stroke="#495057" stroke-width="3"/>
+            <!-- Étals de mangues, letchis et ananas -->
+            <rect x="52" y="114" width="305" height="24" rx="4" fill="#BC6C25"/>
+            <circle cx="85" cy="110" r="8" fill="#FF9F1C"/>
+            <circle cx="102" cy="110" r="8" fill="#E63946"/>
+            <circle cx="185" cy="110" r="8" fill="#FFD166"/>
+            <circle cx="204" cy="110" r="8" fill="#52B788"/>
+            <circle cx="295" cy="110" r="8" fill="#F77F00"/>
+            <circle cx="314" cy="110" r="8" fill="#D62828"/>
+          `;
+
+        case "sakifo":
+          // Scène musicale en plein air face à l'océan, projecteurs et plateforme surélevée PMR
+          return `
+            <rect width="400" height="165" fill="#1D1E2C"/>
+            <!-- Faisceaux lumineux de concert -->
+            <polygon points="110,44 55,135 155,135" fill="#FFBE0B" opacity="0.28"/>
+            <polygon points="200,44 150,135 250,135" fill="#FB5607" opacity="0.32"/>
+            <polygon points="290,44 245,135 345,135" fill="#3A86FF" opacity="0.28"/>
+            <!-- Structure de scène -->
+            <rect x="85" y="42" width="230" height="8" fill="#ADB5BD"/>
+            <rect x="88" y="42" width="8" height="82" fill="#ADB5BD"/>
+            <rect x="304" y="42" width="8" height="82" fill="#ADB5BD"/>
+            <rect x="75" y="116" width="250" height="14" fill="#495057"/>
+            <!-- Notes de musique & ondes -->
+            <circle cx="195" cy="84" r="14" fill="none" stroke="#FFD166" stroke-width="2.5"/>
+            <circle cx="195" cy="84" r="24" fill="none" stroke="#FB5607" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- Plateforme surélevée PMR -->
+            <rect x="18" y="106" width="54" height="24" fill="#00B4D8" stroke="#FFFFFF" stroke-width="2"/>
+          `;
+
+        case "dipavali":
+          // Défilé nocturne de chars illuminés, lampes diyas et feux d'artifice
+          return `
+            <rect width="400" height="165" fill="#240046"/>
+            <!-- Feux d'artifice -->
+            <circle cx="95" cy="44" r="22" fill="none" stroke="#FF9E00" stroke-width="2.5" stroke-dasharray="3 5"/>
+            <circle cx="315" cy="42" r="24" fill="none" stroke="#FF006E" stroke-width="2.5" stroke-dasharray="3 5"/>
+            <!-- Char illuminé & Diyas -->
+            <rect x="115" y="88" width="170" height="36" rx="8" fill="#FF6D00" stroke="#FFD166" stroke-width="3"/>
+            <polygon points="145,88 200,46 255,88" fill="#9D4EDD" stroke="#FFD166" stroke-width="2.5"/>
+            <circle cx="150" cy="126" r="10" fill="#FFD166"/>
+            <circle cx="250" cy="126" r="10" fill="#FFD166"/>
+            <!-- Flamme sacrée Diya -->
+            <path d="M200,76 Q192,62 200,52 Q208,62 200,76 Z" fill="#FFD166"/>
+            <rect x="0" y="132" width="400" height="33" fill="#3C096C"/>
+          `;
+
+        default:
+          // Illustration générique personnalisée selon que le lieu est privé ou public
+          const isPriv = place.status === "prive";
+          const bgTop = isPriv ? "#9C4221" : "#0B5D4B";
+          const bgBot = isPriv ? "#DD6B20" : "#2A9D8F";
+          return `
+            <defs>
+              <linearGradient id="g-custom-${place.id}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${bgTop}"/><stop offset="100%" stop-color="${bgBot}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="165" fill="url(#g-custom-${place.id})"/>
+            <circle cx="335" cy="36" r="20" fill="#FFD166" opacity="0.9"/>
+            <polygon points="0,130 125,52 255,130" fill="rgba(0,0,0,0.22)"/>
+            <polygon points="155,130 285,44 400,130" fill="rgba(255,255,255,0.16)"/>
+            <rect x="145" y="76" width="110" height="52" rx="6" fill="#FFFFFF" opacity="0.92"/>
+            <polygon points="138,76 200,48 262,76" fill="${isPriv ? '#7B341E' : '#073E32'}"/>
+            <rect x="188" y="96" width="24" height="32" fill="${bgTop}"/>
+          `;
+      }
+    }
+
+    const PLACES = [
+      {
+        id: "restaurant-le-choka",
+        name: "Restaurant Le Choka",
+        city: "L'Entre-Deux (12 rue de l'Église)",
+        region: "Sud",
+        coords: { x: 266, y: 274 },
+        status: "prive",
+        verified: true,
+        category: "culinaire",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        phone: "0692 40 41 61",
+        phoneHref: "tel:+262692404161",
+        color: "#4E7A27",
+        summary: "Restaurant créole traditionnel au cœur du village fleuri de L'Entre-Deux, spécialisé dans les recettes autour du choca (agave). Accès adapté aux personnes en fauteuil roulant, accueil convivial et possibilité d'appeler avant de monter.",
+        falc: "Restaurant créole à L'Entre-Deux. Facile d'accès en fauteuil roulant. L'équipe est très accueillante. Vous pouvez téléphoner avant de monter pour préparer votre venue.",
+        visualDesc: "Illustration du Restaurant Le Choka à L'Entre-Deux : case créole traditionnelle à lambrequins blancs, rampe d'accès douce et plants de choca fleuris au pied du Dimitile.",
+        accessDetails: [
+          "Accès adapté aux personnes en fauteuil roulant et à mobilité réduite (PMR)",
+          "Accueil convivial, humain et attentionné, adapté aux personnes ayant besoin de calme ou d'accompagnement",
+          "Possibilité d'appeler avant de monter à L'Entre-Deux (0692 40 41 61) pour faciliter le stationnement et l'installation",
+          "Cuisine créole authentique et spécialités maison à base de choca (agave)"
+        ],
+        practical: "Adresse : 12 rue de l'Église, 97414 L'Entre-Deux. Téléphone : 0692 40 41 61 — Pensez à appeler avant de monter pour préparer votre accueil dans les meilleures conditions."
+      },
+      {
+        id: "jardin-etat",
+        name: "Jardin de l'État & Muséum",
+        city: "Saint-Denis",
+        region: "Nord",
+        coords: { x: 245, y: 58 },
+        status: "public",
+        verified: true,
+        category: "nature",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        color: "#2B8A78",
+        summary: "Jardin botanique historique au cœur de Saint-Denis doté de larges allées plates ombragées, d'aires de repos et d'un accès facilité au Muséum d'Histoire Naturelle.",
+        falc: "Grand jardin calme au centre de Saint-Denis. Les allées sont larges et plates pour rouler facilement à l'ombre des grands arbres.",
+        visualDesc: "Illustration de l'allée centrale du Jardin de l'État bordée de palmiers royaux, avec fontaine et façade du Muséum d'Histoire Naturelle à Saint-Denis.",
+        accessDetails: [
+          "Allées principales larges, plates et stabilisées adaptées aux fauteuils roulants",
+          "Sanitaires accessibles PMR et bancs nombreux à l'ombre",
+          "Ascenseur permettant d'accéder aux étages du Muséum d'Histoire Naturelle"
+        ],
+        practical: "Entrée libre au jardin. Desservi par le réseau de bus Citalis."
+      },
+      {
+        id: "ermitage",
+        name: "Lagon de l'Ermitage (Poste MNS)",
+        city: "Saint-Gilles-les-Bains",
+        region: "Ouest",
+        coords: { x: 102, y: 158 },
+        status: "public",
+        verified: true,
+        category: "plage",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        color: "#1B9AAA",
+        summary: "Plage de sable corallien ombragée par les filaos avec tapis d'accès déroulant et mise à l'eau en fauteuil amphibie Tiralo.",
+        falc: "Plage calme avec de l'ombre. Des tapis permettent de rouler jusqu'à l'eau. Des fauteuils spéciaux (Tiralo) aident à se baigner.",
+        visualDesc: "Illustration du lagon turquoise de l'Ermitage bordé de filaos verts, avec un tapis d'accès déroulant sur le sable et un fauteuil amphibie Tiralo.",
+        accessDetails: [
+          "Places de stationnement PMR réservées à moins de 30 m du poste MNS",
+          "Tapis d'accès déroulant jusqu'au rivage et mise à disposition gratuite de Tiralo / Hippocampe",
+          "Sanitaires et douches accessibles PMR à proximité immédiate",
+          "Eaux calmes protégées par la barrière de corail, idéales pour la baignade accompagnée"
+        ],
+        practical: "Accès gratuit. Prêt de Tiralo auprès des maîtres-nageurs sauveteurs (MNS). Bus Kar'Ouest à proximité."
+      },
+      {
+        id: "st-pierre-front",
+        name: "Front de Mer & Plage de Saint-Pierre",
+        city: "Saint-Pierre",
+        region: "Sud",
+        coords: { x: 238, y: 334 },
+        status: "public",
+        verified: true,
+        category: "plage",
+        handicaps: ["pmr", "visuel", "auditif", "cognitif"],
+        color: "#0E7C7B",
+        summary: "Large promenade littorale plate sur plusieurs kilomètres, esplanade accessible, baignade surveillée et terrasses de plain-pied.",
+        falc: "Grande promenade plate au bord de la mer à Saint-Pierre. Facile en fauteuil roulant, avec restaurants accessibles.",
+        visualDesc: "Illustration de la large promenade piétonne plate de Saint-Pierre avec bande podotactile, palmiers et vue sur le lagon.",
+        accessDetails: [
+          "Promenade continue large, lisse et sans ressaut tout le long du boulevard Hubert Delisle",
+          "Bandes podotactiles aux traversées piétonnes et feux sonores sur les axes principaux",
+          "Sanitaires publics accessibles PMR et nombreux stationnements réservés",
+          "Accès direct aux cafés et restaurants avec terrasses de plain-pied"
+        ],
+        practical: "Desservi par les réseaux Alternéo et Car Jaune (Gare routière à proximité)."
+      },
+      {
+        id: "grande-anse",
+        name: "Site Aménagé de Grande Anse",
+        city: "Petite-Île",
+        region: "Sud",
+        coords: { x: 306, y: 344 },
+        status: "public",
+        verified: true,
+        category: "plage",
+        handicaps: ["pmr", "cognitif"],
+        color: "#2A9D8F",
+        summary: "Parc côtier verdoyant planté de vacoas et cocotiers avec allées bétonnées, tables de pique-nique adaptées et bassin abrité.",
+        falc: "Beau parc au bord de la mer avec des allées plates pour pique-niquer sous les arbres.",
+        visualDesc: "Illustration de la pelouse verdoyante de Grande Anse avec cocotiers, allée bétonnée, table de pique-nique accessible et bassin marin abrité.",
+        accessDetails: [
+          "Allées piétonnes revêtues permettant de circuler en fauteuil sous les cocotiers",
+          "Tables de pique-nique avec débord pour fauteuil roulant",
+          "Bloc sanitaire accessible PMR et parking dédié",
+          "Espace spacieux et apaisant adapté aux sorties familiales"
+        ],
+        practical: "Accès libre toute l'année. Privilégier le matin en semaine pour plus de calme."
+      },
+      {
+        id: "cite-volcan",
+        name: "Cité du Volcan",
+        city: "Bourg-Murat (Le Tampon)",
+        region: "Cirques",
+        coords: { x: 282, y: 226 },
+        status: "public",
+        verified: true,
+        category: "culture",
+        handicaps: ["pmr", "visuel", "auditif", "cognitif"],
+        color: "#C84B31",
+        summary: "Musée scientifique ultramoderne dédié au Piton de la Fournaise, entièrement accessible avec ascenseurs, maquettes tactiles et supports visuels.",
+        falc: "Grand musée sur le volcan. Tout est accessible en ascenseur. On peut toucher des maquettes et voir des films.",
+        visualDesc: "Illustration de l'architecture moderne de la Cité du Volcan avec rampe d'accès devant le cône volcanique du Piton de la Fournaise.",
+        accessDetails: [
+          "Cheminement intégralement accessible par rampes douces et ascenseurs",
+          "Maquettes volcaniques tactiles et échantillons de roches à toucher",
+          "Dispositifs visuels sous-titrés et boucles magnétiques à l'accueil/auditorium",
+          "Prêt de fauteuils roulants à l'accueil sur demande"
+        ],
+        practical: "Ouvert du mardi au dimanche (9h30-17h), lundi dès 13h. Prévoir un vêtement chaud (1 600 m d'altitude)."
+      },
+      {
+        id: "maido",
+        name: "Belvédère du Piton Maïdo",
+        city: "Saint-Paul",
+        region: "Ouest",
+        coords: { x: 176, y: 152 },
+        status: "public",
+        verified: true,
+        category: "nature",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        color: "#3A6B5C",
+        summary: "Point de vue spectaculaire à plus de 2 200 m plongeant directement sur le cirque de Mafate, doté d'une rampe d'accès sécurisée.",
+        falc: "Tout en haut de la montagne, un chemin sécurisé permet de voir le cirque de Mafate sans marcher sur des sentiers difficiles.",
+        visualDesc: "Illustration du belvédère sécurisé du Piton Maïdo dominant les pitons verdoyants et la mer de nuages du cirque de Mafate.",
+        accessDetails: [
+          "Stationnement PMR proche de l'esplanade d'observation",
+          "Rampe bétonnée sécurisée avec garde-corps menant au belvédère principal",
+          "Tables d'orientation lisibles à hauteur adaptée",
+          "Idéal tôt le matin (avant 9h30) avant l'arrivée des nuages"
+        ],
+        practical: "Accès libre. Températures fraîches le matin. Route sinueuse depuis Saint-Paul."
+      },
+      {
+        id: "bebour-belouve",
+        name: "Sentier Plat de la Forêt de Bébour",
+        city: "Saint-Benoît / Plaine-des-Palmistes",
+        region: "Est",
+        coords: { x: 344, y: 205 },
+        status: "public",
+        verified: true,
+        category: "nature",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        color: "#2D6A4F",
+        summary: "Immersion unique au cœur de la forêt primaire de bois de couleurs et fougères arborescentes grâce à des caillebotis et pistes stabilisées.",
+        falc: "Promenade dans une forêt magique avec des grandes fougères sur un chemin plat aménagé.",
+        visualDesc: "Illustration d'un chemin plat en caillebotis bois serpentant au milieu des grandes fougères arborescentes de la forêt de Bébour.",
+        accessDetails: [
+          "Portions aménagées en caillebotis bois et piste forestière large à faible pente",
+          "Ambiance sonore riche (chants d'oiseaux endémiques) idéale pour une découverte sensorielle",
+          "Aires de repos couvertes le long de la route forestière"
+        ],
+        practical: "Accès libre. Prévoir un vêtement de pluie léger (climat humide des Hauts)."
+      },
+      {
+        id: "kelonia",
+        name: "Kélonia — Observatoire des Tortues Marines",
+        city: "Saint-Leu",
+        region: "Ouest",
+        coords: { x: 112, y: 228 },
+        status: "public",
+        verified: true,
+        category: "culture",
+        handicaps: ["pmr", "visuel", "auditif", "cognitif"],
+        color: "#1D7874",
+        summary: "Centre de soins et musée consacré aux tortues marines avec bassins à hauteur de regard, ascenseurs et parcours extérieur plat.",
+        falc: "Musée pour voir de vraies tortues de mer dans de grands bassins. Tout est plat et facile d'accès.",
+        visualDesc: "Illustration d'une tortue marine nageant dans les eaux cristallines des bassins de Kélonia à Saint-Leu.",
+        accessDetails: [
+          "100 % du parcours muséographique et des bassins accessibles en fauteuil roulant",
+          "Parois vitrées basses permettant une observation directe depuis un fauteuil ou pour les enfants",
+          "Supports pédagogiques illustrés très clairs et visite guidée adaptable"
+        ],
+        practical: "Ouvert du mardi au dimanche de 9h à 17h. Parking réservé devant l'entrée."
+      },
+      {
+        id: "stella-matutina",
+        name: "Musée Stella Matutina",
+        city: "Piton Saint-Leu",
+        region: "Ouest",
+        coords: { x: 138, y: 254 },
+        status: "public",
+        verified: true,
+        category: "culture",
+        handicaps: ["pmr", "visuel", "auditif", "cognitif"],
+        color: "#B5651D",
+        summary: "Ancienne usine sucrière réhabilitée offrant un parcours historique et sensoriel complet sur l'histoire de La Réunion.",
+        falc: "Grand musée dans une ancienne usine de sucre. Ascenseurs partout, films et objets anciens à découvrir.",
+        visualDesc: "Illustration du musée Stella Matutina avec sa grande cheminée historique en pierre, ses ateliers sucriers et sa roue dentée.",
+        accessDetails: [
+          "Label Tourisme & Handicap sur plusieurs déficiences",
+          "Ascenseurs desservant tous les niveaux, sanitaires PMR, prêt de fauteuils et sièges-cannes",
+          "Visites tactiles et parcours adaptés sur réservation auprès du service médiation"
+        ],
+        practical: "Ouvert du mardi au dimanche de 9h30 à 17h30."
+      },
+      {
+        id: "marche-st-pierre",
+        name: "Marché Forain de Saint-Pierre",
+        city: "Saint-Pierre",
+        region: "Sud",
+        coords: { x: 214, y: 318 },
+        status: "public",
+        verified: true,
+        category: "culinaire",
+        handicaps: ["pmr", "visuel", "cognitif"],
+        color: "#E07A5F",
+        summary: "L'un des plus beaux marchés de l'île tous les samedis matin en bord de mer : épices, fruits tropicaux, artisanat et allées goudronnées.",
+        falc: "Grand marché le samedi matin près de la plage. On y sent les épices et les fruits frais sur une place plate.",
+        visualDesc: "Illustration des parasols colorés et des étals de mangues, letchis et épices créoles du marché forain de Saint-Pierre en bord de mer.",
+        accessDetails: [
+          "Allées principales larges et goudronnées sur esplanade plate",
+          "Découverte olfactive et gustative exceptionnelle (vanille, curcuma, fruits péi)",
+          "Conseil : venir dès 7h30 pour éviter l'affluence de milieu de matinée"
+        ],
+        practical: "Tous les samedis de 6h à 12h30 près de la Ravine Blanche."
+      },
+      {
+        id: "sakifo",
+        name: "Sakifo Musik Festival (Dispositif Accessibilité)",
+        city: "Saint-Pierre (Ravine Blanche)",
+        region: "Sud",
+        coords: { x: 196, y: 306 },
+        status: "public",
+        verified: true,
+        category: "evenement",
+        handicaps: ["pmr", "auditif", "visuel", "cognitif"],
+        color: "#9B2226",
+        summary: "Grand festival musical de l'océan Indien doté d'un accueil dédié aux festivaliers en situation de handicap, plateformes surélevées et gilets vibrants Subpac.",
+        falc: "Grand festival de musique à Saint-Pierre avec des plateformes pour bien voir en fauteuil et des gilets vibrants pour sentir la musique.",
+        visualDesc: "Illustration d'une scène musicale illuminée en plein air au Sakifo avec faisceaux colorés et plateforme d'observation PMR.",
+        accessDetails: [
+          "Entrée prioritaire dédiée, cheminements stabilisés et sanitaires PMR adaptés",
+          "Plateformes surélevées face aux scènes principales avec vue dégagée",
+          "Mise à disposition de gilets vibrants et protections auditives pour le public sourd ou malentendant"
+        ],
+        practical: "Événement annuel (juin). Contacter le pôle accessibilité du festival avant la venue."
+      },
+      {
+        id: "dipavali",
+        name: "Dipavali — Fête de la Lumière",
+        city: "Saint-André",
+        region: "Est",
+        coords: { x: 368, y: 122 },
+        status: "public",
+        verified: true,
+        category: "evenement",
+        handicaps: ["pmr", "visuel", "auditif", "cognitif"],
+        color: "#D97706",
+        summary: "Défilé nocturne féerique de chars illuminés, spectacles de danse et village culturel avec zones d'observation accessibles en centre-ville.",
+        falc: "Grande fête des lumières avec de beaux chars décorés, de la musique et des spectacles dans les rues plates de Saint-André.",
+        visualDesc: "Illustration du défilé nocturne du Dipavali à Saint-André avec char illuminé, lampe diya et feux d'artifice.",
+        accessDetails: [
+          "Parcours du défilé sur avenues urbaines larges et plates avec bateaux trottoirs",
+          "Espaces réservés PMR sur les zones officielles de spectacle",
+          "Spectacle hautement visuel et musical accessible à tous les publics"
+        ],
+        practical: "Événement annuel (octobre/novembre) à Saint-André. Arriver en avance pour le stationnement PMR."
+      }
+    ];
+
+    const REGION_META = {
+      all: {
+        title: "🏝️ Toute l'île de La Réunion (974)",
+        desc: "Touchez une micro-région sur la carte ou un repère pour explorer les lieux accessibles."
+      },
+      Sud: {
+        title: "☀️ Micro-région Sud",
+        desc: "L'Entre-Deux (Restaurant Le Choka), front de mer de Saint-Pierre, marché forain et Grande Anse."
+      },
+      Ouest: {
+        title: "🌊 Micro-région Ouest",
+        desc: "Lagon de l'Ermitage avec Tiralo, Kélonia, Stella Matutina et belvédère du Piton Maïdo."
+      },
+      Nord: {
+        title: "🏛️ Micro-région Nord",
+        desc: "Saint-Denis, Jardin de l'État, Muséum et promenades littorales aménagées."
+      },
+      Est: {
+        title: "🌿 Micro-région Est",
+        desc: "Forêt primaire de Bébour sur caillebotis et fête du Dipavali à Saint-André."
+      },
+      Cirques: {
+        title: "🌋 Cirques & Plaines",
+        desc: "Cité du Volcan à Bourg-Murat et panoramas aménagés des Hauts."
+      }
+    };
+
+    const REGION_DEFAULT_COORDS = {
+      Nord: { x: 255, y: 66 },
+      Ouest: { x: 135, y: 185 },
+      Est: { x: 378, y: 175 },
+      Sud: { x: 265, y: 300 },
+      Cirques: { x: 258, y: 195 }
+    };
+
+    let savedIds = JSON.parse(localStorage.getItem("pei974_saved") || "[]");
+    let customPlaces = JSON.parse(localStorage.getItem("pei974_custom") || "[]");
+    let isFalc = false;
+    let fontSize = 16;
+    let activeMapRegion = "all";
+    let selectedMapPlaceId = null;
+
+    const announce = (msg) => {
+      const el = document.getElementById("live-announcer");
+      el.textContent = "";
+      setTimeout(() => { el.textContent = msg; }, 50);
+    };
+
+    /* ==========================================================
+       MOTEUR DE SYNTHÈSE VOCALE RENFORCÉ POUR MOBILE (ANDROID/iOS)
+       ========================================================== */
+    let availableVoices = [];
+    let speechQueue = [];
+    let isSpeakingQueue = false;
+    let keepAliveTimer = null;
+
+    function loadFrenchVoices() {
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ("speechSynthesis" in window) {
+      loadFrenchVoices();
+      window.speechSynthesis.onvoiceschanged = loadFrenchVoices;
+    }
+
+    function getBestFrenchVoice() {
+      if (!availableVoices.length) loadFrenchVoices();
+      return (
+        availableVoices.find(v => v.lang === "fr-FR" && /google|samsung|thomas|amelie|audrey|aurelie/i.test(v.name)) ||
+        availableVoices.find(v => v.lang === "fr-FR") ||
+        availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) ||
+        null
+      );
+    }
+
+    function splitIntoSentences(text) {
+      return text
+        .replace(/\s+/g, " ")
+        .split(/(?<=[.!?•:;])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+    }
+
+    function updateTtsUI(active, labelText) {
+      const btnTts = document.getElementById("btn-tts");
+      const banner = document.getElementById("tts-status-banner");
+      const statusTxt = document.getElementById("tts-status-text");
+      if (btnTts) {
+        btnTts.setAttribute("aria-pressed", String(active));
+        btnTts.textContent = active ? "⏹️ Stop lecture" : "🔊 Lire la page";
+      }
+      if (banner) {
+        banner.classList.toggle("visible", active);
+      }
+      if (statusTxt && labelText) {
+        statusTxt.textContent = labelText;
+      }
+    }
+
+    function stopSpeech() {
+      isSpeakingQueue = false;
+      speechQueue = [];
+      if (keepAliveTimer) {
+        clearInterval(keepAliveTimer);
+        keepAliveTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (err) {}
+      }
+      updateTtsUI(false);
+    }
+
+    function playNextChunk() {
+      if (!isSpeakingQueue || !speechQueue.length) {
+        stopSpeech();
+        return;
+      }
+
+      const chunk = speechQueue.shift();
+      const utter = new SpeechSynthesisUtterance(chunk);
+      utter.lang = "fr-FR";
+      utter.rate = 0.96;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+
+      const frVoice = getBestFrenchVoice();
+      if (frVoice) {
+        utter.voice = frVoice;
+      }
+
+      utter.onend = () => {
+        if (isSpeakingQueue) {
+          setTimeout(playNextChunk, 60);
+        }
+      };
+
+      utter.onerror = (e) => {
+        if (e.error === "interrupted" || e.error === "canceled") return;
+        if (speechQueue.length > 0 && isSpeakingQueue) {
+          setTimeout(playNextChunk, 80);
+        } else {
+          stopSpeech();
+          updateTtsUI(true, "⚠️ Audio bloqué : ouvrez l'appli dans Google Chrome et montez le volume Média.");
+          setTimeout(() => stopSpeech(), 5500);
+        }
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        stopSpeech();
+      }
+    }
+
+    const speakText = (text, titleLabel = "🔊 Lecture vocale en cours...") => {
+      if (!("speechSynthesis" in window)) {
+        updateTtsUI(true, "⚠️ Lecture vocale non supportée ici. Ouvrez ce fichier dans Google Chrome.");
+        announce("La synthèse vocale n'est pas disponible dans cette visionneuse. Ouvrez l'application dans Google Chrome.");
+        return;
+      }
+
+      stopSpeech();
+      loadFrenchVoices();
+
+      const chunks = splitIntoSentences(text);
+      if (!chunks.length) return;
+
+      speechQueue = chunks;
+      isSpeakingQueue = true;
+      updateTtsUI(true, titleLabel);
+
+      try {
+        window.speechSynthesis.resume();
+      } catch (e) {}
+
+      keepAliveTimer = setInterval(() => {
+        if (isSpeakingQueue && window.speechSynthesis.speaking) {
+          try {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          } catch (e) {}
+        }
+      }, 10000);
+
+      setTimeout(playNextChunk, 40);
+    };
+
+    const getAllPlaces = () => [...PLACES, ...customPlaces];
+
+    const handicapLabels = {
+      pmr: "♿ PMR / Fauteuil",
+      visuel: "👁️ Visuel / Audio",
+      auditif: "👂 Auditif / LSF",
+      cognitif: "🧠 FALC / Calme"
+    };
+
+    function createCardHTML(place) {
+      const isSaved = savedIds.includes(place.id);
+      const isPrivate = place.status === "prive";
+      const desc = isFalc ? (place.falc || place.summary) : place.summary;
+      const callButton = place.phone
+        ? `<a href="${place.phoneHref || ('tel:' + place.phone.replace(/\s+/g, ''))}" class="btn-call" aria-label="Appeler ${place.name} au ${place.phone}">📞 Appeler</a>`
+        : "";
+
+      return `
+        <article class="card ${isPrivate ? 'is-private' : ''}" aria-labelledby="title-${place.id}">
+          <div class="card-visual-wrap">
+            <svg class="card-visual" viewBox="0 0 400 165" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${place.visualDesc || place.name}">
+              ${getPlaceIllustration(place)}
+            </svg>
+            <div class="card-visual-caption">
+              <span>📍 ${place.city}</span>
+              <span>${place.region}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge ${isPrivate ? 'badge-private' : ''}">
+                ${isPrivate ? "🏢 Établissement privé" : "🏛️ Lieu public"}
+              </span>
+              ${place.verified ? `<span class="badge badge-verified">✅ Infos vérifiées</span>` : ""}
+              ${(place.handicaps || []).map(h => `<span class="badge">${handicapLabels[h] || h}</span>`).join("")}
+            </div>
+            <h3 id="title-${place.id}">${place.name}</h3>
+            <p style="margin:0;">${desc}</p>
+            <div class="card-actions">
+              <button type="button" class="btn-primary" onclick="openPlaceModal('${place.id}')">Voir les détails</button>
+              ${callButton}
+              <button type="button" class="btn-secondary" onclick="speakPlace('${place.id}')" aria-label="Écouter la description de ${place.name}">🔊 Écouter</button>
+              <button type="button" class="btn-secondary" onclick="toggleSave('${place.id}')" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Retirer du parcours' : 'Ajouter au parcours'}">
+                ${isSaved ? "★" : "☆"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPlaces() {
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      const s = document.getElementById("filter-status").value;
+      const h = document.getElementById("filter-handicap").value;
+      const c = document.getElementById("filter-category").value;
+      const r = document.getElementById("filter-region").value;
+
+      const filtered = getAllPlaces().filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
+        const matchS = s === "all" || (p.status || "public") === s;
+        const matchH = h === "all" || (p.handicaps && p.handicaps.includes(h));
+        const matchC = c === "all" || p.category === c;
+        const matchR = r === "all" || p.region === r;
+        return matchQ && matchS && matchH && matchC && matchR;
+      });
+
+      document.getElementById("results-count").textContent = `${filtered.length} lieu(x) ou établissement(s) accessible(s) affiché(s)`;
+      const container = document.getElementById("cards-container");
+      container.innerHTML = filtered.length
+        ? filtered.map(createCardHTML).join("")
+        : `<p>Aucun lieu ne correspond exactement à ces critères. Essayez d'élargir vos filtres.</p>`;
+    }
+
+    function renderSaved() {
+      const savedPlaces = getAllPlaces().filter(p => savedIds.includes(p.id));
+      document.getElementById("saved-count").textContent = savedPlaces.length;
+      const container = document.getElementById("saved-container");
+      container.innerHTML = savedPlaces.length
+        ? savedPlaces.map(createCardHTML).join("")
+        : `<p>Votre carnet de parcours est vide. Cliquez sur « ☆ » sur n'importe quelle fiche pour préparer votre sortie.</p>`;
+    }
+
+    /* ==========================================================
+       CARTE INTERACTIVE 974 : SYNCHRONISATION ZONES, REPÈRES & LISTE
+       ========================================================== */
+    function updateRegionCounts() {
+      const all = getAllPlaces();
+      const elAll = document.getElementById("count-reg-all");
+      if (elAll) elAll.textContent = all.length;
+
+      ["Sud", "Ouest", "Nord", "Est", "Cirques"].forEach(reg => {
+        const el = document.getElementById(`count-reg-${reg}`);
+        if (el) {
+          el.textContent = all.filter(p => p.region === reg).length;
+        }
+      });
+    }
+
+    function renderInteractiveMap(region = activeMapRegion, highlightPlaceId = null) {
+      activeMapRegion = region;
+      if (highlightPlaceId !== null) {
+        selectedMapPlaceId = highlightPlaceId;
+      }
+
+      updateRegionCounts();
+
+      document.querySelectorAll(".pill").forEach(p => {
+        const isCurrent = p.dataset.reg === region;
+        p.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      document.querySelectorAll(".map-zone").forEach(z => {
+        const isCurrent = z.dataset.zone === region;
+        z.classList.toggle("active", isCurrent);
+        z.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      const meta = REGION_META[region] || REGION_META.all;
+      const allPlaces = getAllPlaces();
+      const matchingPlaces = region === "all"
+        ? allPlaces
+        : allPlaces.filter(p => p.region === region);
+
+      document.getElementById("map-region-title").textContent = `${meta.title} (${matchingPlaces.length})`;
+      document.getElementById("map-region-desc").textContent = meta.desc;
+
+      const pinsLayer = document.getElementById("map-pins-layer");
+      if (pinsLayer) {
+        pinsLayer.innerHTML = "";
+        allPlaces.forEach((place, idx) => {
+          const isInRegion = region === "all" || place.region === region;
+          const isSelected = place.id === selectedMapPlaceId;
+          const baseCoords = place.coords || REGION_DEFAULT_COORDS[place.region] || { x: 250, y: 200 };
+          const offset = place.coords ? 0 : ((idx % 5) - 2) * 10;
+          const cx = baseCoords.x + offset;
+          const cy = baseCoords.y + offset;
+          const fillColor = isSelected ? "#FFD166" : (place.status === "prive" ? "#D96B27" : "#0B5D4B");
+          const strokeColor = isSelected ? "#102420" : "#FFFFFF";
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", `map-pin ${isSelected ? "selected" : ""}`);
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", `${place.name} à ${place.city}. Touchez pour afficher`);
+          g.setAttribute("opacity", isInRegion ? "1" : "0.35");
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("class", "pin-dot");
+          circle.setAttribute("cx", cx);
+          circle.setAttribute("cy", cy);
+          circle.setAttribute("r", isSelected ? "12" : "9");
+          circle.setAttribute("fill", fillColor);
+          circle.setAttribute("stroke", strokeColor);
+          circle.setAttribute("stroke-width", isSelected ? "3.5" : "2.5");
+
+          g.appendChild(circle);
+
+          if (isSelected || (region !== "all" && matchingPlaces.length <= 5)) {
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.setAttribute("x", cx);
+            label.setAttribute("y", cy - 13);
+            label.setAttribute("text-anchor", "middle");
+            label.setAttribute("fill", "#102420");
+            label.setAttribute("stroke", "#FFFFFF");
+            label.setAttribute("stroke-width", "3");
+            label.setAttribute("paint-order", "stroke");
+            label.setAttribute("font-size", "11");
+            label.setAttribute("font-weight", "800");
+            label.setAttribute("pointer-events", "none");
+            label.textContent = place.name.length > 22 ? place.name.slice(0, 20) + "…" : place.name;
+            g.appendChild(label);
+          }
+
+          const handlePinSelect = (e) => {
+            e.stopPropagation();
+            selectMapPlace(place.id, place.region);
+          };
+          g.addEventListener("click", handlePinSelect);
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handlePinSelect(e);
+            }
+          });
+
+          pinsLayer.appendChild(g);
+        });
+      }
+
+      const listEl = document.getElementById("map-places-list");
+      if (!matchingPlaces.length) {
+        listEl.innerHTML = `<p style="margin:0;">Aucun lieu référencé dans cette micro-région pour le moment. Vous pouvez en ajouter un dans l'onglet « ➕ Proposer ».</p>`;
+        return;
+      }
+
+      listEl.innerHTML = matchingPlaces.map(p => {
+        const isPrivate = p.status === "prive";
+        const isHighlighted = p.id === selectedMapPlaceId;
+        const callBtn = p.phone
+          ? `<a href="${p.phoneHref || ('tel:' + p.phone.replace(/\s+/g, ''))}" class="btn-call" style="min-height:40px;padding:0.35rem 0.7rem;font-size:0.88rem;">📞 Appeler</a>`
+          : "";
+        return `
+          <div id="map-item-${p.id}" class="map-mini-item ${isPrivate ? 'is-private' : ''} ${isHighlighted ? 'highlighted' : ''}">
+            <div style="display:flex;gap:0.7rem;align-items:center;">
+              <svg viewBox="0 0 400 165" preserveAspectRatio="xMidYMid slice" style="width:76px;height:56px;border-radius:0.45rem;flex-shrink:0;border:1px solid var(--border);" aria-hidden="true">
+                ${getPlaceIllustration(p)}
+              </svg>
+              <div>
+                <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">
+                  ${isPrivate ? "🏢 Établissement privé" : "🏛️ Lieu public"} • ${p.city}
+                </div>
+                <div style="font-weight:800;font-size:1.02rem;">${p.name}</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:0.9rem;">${isFalc ? (p.falc || p.summary) : p.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button type="button" class="btn-primary" style="min-height:40px;padding:0.35rem 0.75rem;font-size:0.88rem;" onclick="openPlaceModal('${p.id}')">Voir fiche</button>
+              ${callBtn}
+              <button type="button" class="btn-secondary" style="min-height:40px;padding:0.35rem 0.65rem;font-size:0.88rem;" onclick="speakPlace('${p.id}')" aria-label="Écouter ${p.name}">🔊</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectMapPlace(placeId, placeRegion) {
+      const targetRegion = activeMapRegion === "all" ? "all" : placeRegion;
+      renderInteractiveMap(targetRegion, placeId);
+      const itemEl = document.getElementById(`map-item-${placeId}`);
+      if (itemEl) {
+        itemEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      const p = getAllPlaces().find(item => item.id === placeId);
+      if (p) {
+        announce(`${p.name}, à ${p.city} sélectionné sur la carte.`);
+      }
+    }
+
+    function handleRegionSelection(reg) {
+      selectedMapPlaceId = null;
+      renderInteractiveMap(reg, null);
+      document.getElementById("filter-region").value = reg;
+      renderPlaces();
+      const label = REGION_META[reg] ? REGION_META[reg].title : reg;
+      announce(`Carte filtrée sur ${label}`);
+    }
+
+    window.toggleSave = (id) => {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+        announce("Lieu retiré de votre parcours.");
+      } else {
+        savedIds.push(id);
+        announce("Lieu ajouté à votre parcours.");
+      }
+      localStorage.setItem("pei974_saved", JSON.stringify(savedIds));
+      renderPlaces();
+      renderSaved();
+    };
+
+    window.speakPlace = (id) => {
+      const p = getAllPlaces().find(item => item.id === id);
+      if (!p) return;
+      const phonePart = p.phone ? ` Téléphone : ${p.phone}.` : "";
+      const text = `${p.name}, à ${p.city}. ${isFalc ? p.falc : p.summary}.${phonePart} Critères d'accessibilité : ${(p.accessDetails || []).join(". ")}`;
+      speakText(text, `🔊 Lecture : ${p.name}`);
+    };
+
+    let lastFocused = null;
+    window.openPlaceModal = (id) => {
+      const p = getAllPlaces().find(item => item.id === id);
+      if (!p) return;
+      lastFocused = document.activeElement;
+      const isPrivate = p.status === "prive";
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-subtitle").textContent = `${isPrivate ? '🏢 Établissement privé' : '🏛️ Lieu public'} • ${p.city} (${p.region})`;
+
+      const modalCallBtn = p.phone
+        ? `<a href="${p.phoneHref || ('tel:' + p.phone.replace(/\s+/g, ''))}" class="btn-call">📞 Appeler : ${p.phone}</a>`
+        : "";
+
+      document.getElementById("modal-body").innerHTML = `
+        <div class="modal-visual-wrap">
+          <svg class="card-visual" viewBox="0 0 400 165" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.visualDesc || p.name}">
+            ${getPlaceIllustration(p)}
+          </svg>
+        </div>
+        <p><strong>Présentation :</strong> ${isFalc ? (p.falc || p.summary) : p.summary}</p>
+        <p><strong>Description visuelle :</strong> ${p.visualDesc || "Site réunionnais aménagé."}</p>
+        <h3>Critères d'accessibilité détaillés</h3>
+        <ul class="detail-list">
+          ${(p.accessDetails || []).map(d => `<li>${d}</li>`).join("")}
+        </ul>
+        <p><strong>Infos pratiques & contact :</strong> ${p.practical || "Renseignements auprès de l'établissement."}</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;">
+          ${modalCallBtn}
+          <button type="button" class="btn-primary" onclick="speakPlace('${p.id}')">🔊 Écouter cette fiche</button>
+          <button type="button" class="btn-secondary" onclick="toggleSave('${p.id}')">⭐ Enregistrer</button>
+        </div>
+      `;
+      const dialog = document.getElementById("place-modal");
+      dialog.showModal();
+      document.getElementById("btn-close-modal").focus();
+    };
+
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      stopSpeech();
+      document.getElementById("place-modal").close();
+      if (lastFocused) lastFocused.focus();
+    });
+
+    // Navigation par onglets
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active");
+          b.removeAttribute("aria-current");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-current", "page");
+
+        const target = btn.dataset.target;
+        document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+
+        if (target === "view-map") {
+          renderInteractiveMap(activeMapRegion, selectedMapPlaceId);
+        }
+        announce(`Onglet ${btn.textContent} affiché`);
+      });
+    });
+
+    // Écouteurs des boutons pilules de la carte
+    document.querySelectorAll(".pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        handleRegionSelection(pill.dataset.reg);
+      });
+    });
+
+    // Écouteurs des zones cliquables directement sur la carte SVG
+    document.querySelectorAll(".map-zone").forEach(zoneEl => {
+      zoneEl.addEventListener("click", () => {
+        const reg = zoneEl.dataset.zone;
+        const nextReg = activeMapRegion === reg ? "all" : reg;
+        handleRegionSelection(nextReg);
+      });
+      zoneEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const reg = zoneEl.dataset.zone;
+          const nextReg = activeMapRegion === reg ? "all" : reg;
+          handleRegionSelection(nextReg);
+        }
+      });
+    });
+
+    // Bouton "Voir toutes les fiches" depuis la carte vers l'explorateur complet
+    document.getElementById("btn-map-see-cards").addEventListener("click", () => {
+      document.getElementById("filter-region").value = activeMapRegion;
+      renderPlaces();
+      document.querySelector('[data-target="view-explore"]').click();
+    });
+
+    // Événements filtres
+    ["search-input", "filter-status", "filter-handicap", "filter-category", "filter-region"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderPlaces);
+      document.getElementById(id).addEventListener("change", (e) => {
+        if (id === "filter-region") {
+          activeMapRegion = e.target.value;
+          renderInteractiveMap(activeMapRegion, null);
+        }
+        renderPlaces();
+      });
+    });
+
+    // Outils d'accessibilité
+    document.getElementById("btn-tts").addEventListener("click", (e) => {
+      const pressed = e.target.getAttribute("aria-pressed") === "true";
+      if (pressed || isSpeakingQueue) {
+        stopSpeech();
+      } else {
+        const activeSection = document.querySelector(".view-section.active");
+        const headerDesc = document.getElementById("hero-desc").innerText;
+        const textToRead = `${headerDesc}. ${activeSection ? activeSection.innerText : document.getElementById("main-content").innerText}`;
+        speakText(textToRead, "🔊 Lecture de la page en cours...");
+      }
+    });
+
+    document.getElementById("btn-banner-stop").addEventListener("click", stopSpeech);
+
+    document.getElementById("btn-falc").addEventListener("click", (e) => {
+      isFalc = !isFalc;
+      e.target.setAttribute("aria-pressed", String(isFalc));
+      document.getElementById("hero-desc").textContent = isFalc
+        ? "Application facile à utiliser. Elle montre les plages, les restaurants, les musées et les fêtes accessibles aux personnes handicapées à La Réunion."
+        : "Le guide interactif et inclusif des plages équipées, sites naturels, musées, tables créoles et établissements accessibles aux personnes en situation de handicap à l'île de La Réunion.";
+      renderPlaces();
+      renderSaved();
+      renderInteractiveMap(activeMapRegion, selectedMapPlaceId);
+      announce(isFalc ? "Mode Facile à Lire et à Comprendre activé" : "Mode standard activé");
+    });
+
+    document.getElementById("btn-contrast").addEventListener("click", (e) => {
+      const active = document.body.classList.toggle("high-contrast");
+      e.target.setAttribute("aria-pressed", String(active));
+      announce(active ? "Contraste élevé activé" : "Contraste normal activé");
+    });
+
+    document.getElementById("btn-dyslexia").addEventListener("click", (e) => {
+      const active = document.body.classList.toggle("dyslexia");
+      e.target.setAttribute("aria-pressed", String(active));
+      announce("Espacement de lecture modifié");
+    });
+
+    document.getElementById("btn-motion").addEventListener("click", (e) => {
+      const active = document.body.classList.toggle("reduce-motion");
+      e.target.setAttribute("aria-pressed", String(active));
+      announce("Animations arrêtées");
+    });
+
+    document.getElementById("btn-font-up").addEventListener("click", () => {
+      fontSize = Math.min(22, fontSize + 2);
+      document.documentElement.style.setProperty("--fs", fontSize + "px");
+      announce(`Taille du texte : ${fontSize} pixels`);
+    });
+
+    document.getElementById("btn-font-down").addEventListener("click", () => {
+      fontSize = Math.max(14, fontSize - 2);
+      document.documentElement.style.setProperty("--fs", fontSize + "px");
+      announce(`Taille du texte : ${fontSize} pixels`);
+    });
+
+    // Contribution citoyenne / pro
+    document.getElementById("contrib-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("c-status").value;
+      const region = document.getElementById("c-region").value;
+      const name = document.getElementById("c-name").value.trim();
+      const city = document.getElementById("c-city").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
+      const details = document.getElementById("c-details").value.trim();
+      if (!name || !city || !details) return;
+
+      const newPlace = {
+        id: "custom-" + Date.now(),
+        name,
+        city,
+        region,
+        status,
+        verified: false,
+        category: status === "prive" ? "culinaire" : "culture",
+        handicaps: ["pmr", "cognitif"],
+        phone: phone || "",
+        phoneHref: phone ? "tel:" + phone.replace(/\s+/g, "") : "",
+        color: status === "prive" ? "#4E7A27" : "#0B5D4B",
+        summary: details,
+        falc: details,
+        visualDesc: `Lieu proposé à ${city}.`,
+        accessDetails: [details],
+        practical: phone ? `Contact : ${phone}` : "Contribution ajoutée localement."
+      };
+      customPlaces.unshift(newPlace);
+      localStorage.setItem("pei974_custom", JSON.stringify(customPlaces));
+      e.target.reset();
+      renderPlaces();
+      renderInteractiveMap(region, newPlace.id);
+      document.querySelector('[data-target="view-map"]').click();
+      announce("Votre proposition a bien été ajoutée et positionnée sur la carte !");
+    });
+
+    document.getElementById("btn-print-itinerary").addEventListener("click", () => window.print());
+    document.getElementById("btn-clear-saved").addEventListener("click", () => {
+      savedIds = [];
+      localStorage.setItem("pei974_saved", "[]");
+      renderPlaces();
+      renderSaved();
+      announce("Votre carnet de parcours a été vidé.");
+    });
+
+    window.addEventListener("beforeunload", stopSpeech);
+
+    renderPlaces();
+    renderSaved();
+    renderInteractiveMap("all", null);
+  </script>
+</body>
+</html>
